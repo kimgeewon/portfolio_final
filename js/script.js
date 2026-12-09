@@ -190,3 +190,49 @@ window.addEventListener("load", () => {
   document.addEventListener("touchstart", onTouchStart, { passive: true });
   document.addEventListener("touchmove", onTouchMove, { passive: false });
 })();
+
+// 포스터 및 배너 디자인 슬라이드
+(() => {
+  const carousel = document.querySelector(".poster-carousel");
+
+  if (!carousel) return;
+
+  const wrapper = carousel.querySelector(".poster-slides-wrapper");
+  const slides = carousel.querySelectorAll(".poster-slide-item");
+  const prevBtn = carousel.querySelector(".poster-prev");
+  const nextBtn = carousel.querySelector(".poster-next");
+  const dots = carousel.querySelectorAll(".poster-dot");
+
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+
+  function updatePosterSlider() {
+    wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+    dots.forEach((dot, index) => {
+      dot.classList.toggle("active", index === currentIndex);
+    });
+  }
+
+  // 이전 슬라이드
+  prevBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+
+    updatePosterSlider();
+  });
+
+  // 다음 슬라이드
+  nextBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % totalSlides;
+
+    updatePosterSlider();
+  });
+
+  // 하단 점 클릭
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      currentIndex = index;
+      updatePosterSlider();
+    });
+  });
+})();
